@@ -8,7 +8,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Smoke:    `python -X utf8 $SKILL/scripts/emu.py build/vattroller_x_en.gba --out work/qa/smoke --route tools/routes/boot.txt --smoke`
 - Warp:     `python -X utf8 tools/debug/warp.py <scene> [--state] [--sheet]` (cold boot -> work/qa/warp/<scene>/scene.png; `--all --jobs 5 --state` regenerates every state; scenes: `tools/debug/scenes.json`, `--list`; docs/re/debug.md; never ask the user to play to a scene)
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user)
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Vattroller X (Japan).gba` (gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE QA fork qa-1, https://github.com/minhnhattonthat/MesenCE/releases/download/qa-1/Mesen_qa-1_Windows.zip: upstream 2.2.1 plus debugger RAM that follows what the game touches, ~150 MB per Lua run instead of ~1.1 GB; gitignored; BIOS `tools/mesen/Firmware/gba_bios.bin` from retrobios `bios/Nintendo/Game Boy Advance/GBA_bios.rom`, SHA-1 300c20df...; settings in `tools/emu-config/`). Savestates: `work/states/`.
